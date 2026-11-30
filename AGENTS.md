@@ -32,6 +32,5 @@ use the editor.
 ## Project rules
 - Mostly front-end prototype: health data is mock data in src/lib/mock-data.ts and local React state; no backend. Why: design-thinking demo.
 - Symptom urgency rules live in src/lib/symptom-engine.ts with tests in src/test/symptom-engine.test.ts. Why: keep simulated logic testable and out of UI.
-- Demo mode is a React context (src/lib/demo-mode.tsx) mounted in __root.tsx. Why: one toggle in the navbar drives sample data on every page.
 - Accounts are real (Lovable Cloud auth), username-only: src/lib/auth.tsx maps username to an internal address, auto-confirm on, names in public.profiles. Why: user chose real accounts without email. Rest of the app stays mock data.
 - Bookings are real rows in public.appointments (unique doctor+slot); taken slots come from the taken_slots() RPC so patients never see others' bookings. Doctor profiles and working-hours rules stay in src/lib/doctors.ts (tested in src/test/doctors.test.ts). Why: availability must be shared across patients.

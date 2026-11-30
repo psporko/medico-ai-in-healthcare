@@ -1,11 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { HeartPulse, Menu, Sparkles } from "lucide-react";
+import { HeartPulse, Menu } from "lucide-react";
 import { toast } from "sonner";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useDemoMode } from "@/lib/demo-mode";
 import { useAuth } from "@/lib/auth";
 import { LogOut } from "lucide-react";
 
@@ -16,17 +13,6 @@ const links = [
   { to: "/book", label: "Book" },
   { to: "/doctor", label: "For doctors" },
 ] as const;
-
-function DemoToggle() {
-  const { demo, setDemo } = useDemoMode();
-  return (
-    <div className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5">
-      <Sparkles className="size-4 text-primary" aria-hidden />
-      <Label htmlFor="demo-mode" className="text-sm font-medium">Demo mode</Label>
-      <Switch id="demo-mode" checked={demo} onCheckedChange={(v) => { setDemo(v); toast.success(v ? "Demo mode on: sample patient Priya loaded" : "Demo mode off"); }} />
-    </div>
-  );
-}
 
 function AccountButton() {
   const { user, signOut } = useAuth();
@@ -48,7 +34,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <div className="hidden sm:block"><DemoToggle /></div>
           <AccountButton />
           <Sheet>
             <SheetTrigger asChild>
@@ -61,7 +46,6 @@ export function SiteHeader() {
                   <Link key={l.to} to={l.to} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-muted">{l.label}</Link>
                 ))}
               </nav>
-              <div className="mt-6 sm:hidden"><DemoToggle /></div>
             </SheetContent>
           </Sheet>
         </div>

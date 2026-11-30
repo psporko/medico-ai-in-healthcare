@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
-import { DemoModeProvider } from "@/lib/demo-mode";
 import { AuthProvider } from "@/lib/auth";
 import { SiteHeader, Disclaimer } from "@/components/caremind/SiteHeader";
 import { FeedbackWidget } from "@/components/caremind/FeedbackWidget";
@@ -134,7 +133,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthProvider>
-      <DemoModeProvider>
         <Disclaimer />
         <SiteHeader />
         <main key={pathname} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -142,7 +140,6 @@ function RootComponent() {
         </main>
         <FeedbackWidget />
         <Toaster position="top-center" richColors />
-      </DemoModeProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

@@ -5,9 +5,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useDemoMode } from "@/lib/demo-mode";
 import { useAuth } from "@/lib/auth";
-import { DEMO_SYMPTOM } from "@/lib/mock-data";
+import { patients } from "@/lib/mock-data";
 import { assess, isEmergency, QUESTIONS, type Answers, type Result } from "@/lib/symptom-engine";
 import { cn } from "@/lib/utils";
 
@@ -29,9 +28,8 @@ interface Msg { from: "bot" | "user"; text: string }
 const START_CHIPS = ["Headache", "Fever", "Cough", "Chest pain"];
 
 function SymptomChecker() {
-  const { demo, patient: demoPatient } = useDemoMode();
   const { user } = useAuth();
-  const patient = user ?? demoPatient;
+  const patient = user ?? patients.default;
   const greeting = `Hi ${patient.name}, I'm CareMind. Tell me what's bothering you, in your own words, or tap a common symptom below.`;
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: greeting }]);
   const [typing, setTyping] = useState(false);
@@ -42,7 +40,6 @@ function SymptomChecker() {
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { if (demo && step === -1) setInput(DEMO_SYMPTOM); }, [demo, step]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [msgs, typing, result]);
 
   const botSay = (text: string, after?: () => void) => {
