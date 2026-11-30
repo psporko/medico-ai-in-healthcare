@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ArrowLeft, CalendarCheck, CalendarDays, CheckCircle2, Clock, Info, Star } from "lucide-react";
+import { ArrowLeft, CalendarCheck, CalendarDays, CheckCircle2, Clock, Info, MessageCircle, Star } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -176,7 +176,10 @@ function Confirmation({ doctor, slot, onAgain }: { doctor: Doctor; slot: Date; o
         <p className="mt-4 text-xl font-bold">{format(slot, "EEEE, d MMMM")} · {format(slot, "h:mm a")}</p>
         <p className="mt-1 text-muted-foreground">CareMind Clinic · please arrive 10 minutes early</p>
       </div>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+      <Button asChild size="lg" className="mt-6 w-full bg-[#25D366] text-white hover:bg-[#1ebe5b]">
+        <a href={`https://wa.me/918056902171?text=${encodeURIComponent(`New CareMind booking confirmed:\n${doctor.name} (${doctor.specialty})\n${format(slot, "EEEE, d MMMM yyyy")} at ${format(slot, "h:mm a")}\nCareMind Clinic`)}`} target="_blank" rel="noopener noreferrer"><MessageCircle /> Send confirmation on WhatsApp</a>
+      </Button>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <Button asChild size="lg"><Link to="/patient">Go to my dashboard</Link></Button>
         <Button size="lg" variant="outline" onClick={onAgain}>Book another</Button>
       </div>
