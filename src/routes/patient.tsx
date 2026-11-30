@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDemoMode } from "@/lib/demo-mode";
+import { useAuth } from "@/lib/auth";
 import { appointment, heartRate, medications, sleep, steps } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,9 @@ export const Route = createFileRoute("/patient")({
 const card = "rounded-3xl border bg-card p-6 shadow-soft";
 
 function PatientDashboard() {
-  const { patient } = useDemoMode();
+  const { patient: demoPatient } = useDemoMode();
+  const { user } = useAuth();
+  const patient = user ?? demoPatient;
   const [loading, setLoading] = useState(true);
   const [taken, setTaken] = useState<Record<string, boolean>>({ m1: true });
   useEffect(() => { const t = setTimeout(() => setLoading(false), 800); return () => clearTimeout(t); }, []);

@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useDemoMode } from "@/lib/demo-mode";
+import { useAuth } from "@/lib/auth";
+import { LogOut } from "lucide-react";
 
 const links = [
   { to: "/", label: "Home" },
@@ -25,6 +27,12 @@ function DemoToggle() {
   );
 }
 
+function AccountButton() {
+  const { user, signOut } = useAuth();
+  if (!user) return <Button asChild><Link to="/login">Sign in</Link></Button>;
+  return <Button variant="outline" onClick={() => { void signOut().then(() => toast("Signed out")); }}><LogOut /> <span className="hidden sm:inline">Sign out {user.name}</span></Button>;
+}
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
@@ -40,6 +48,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <div className="hidden sm:block"><DemoToggle /></div>
+          <AccountButton />
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu"><Menu /></Button>
