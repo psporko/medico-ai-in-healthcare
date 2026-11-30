@@ -10,6 +10,10 @@ import { useDemoMode } from "@/lib/demo-mode";
 import { useAuth } from "@/lib/auth";
 import { appointment, heartRate, medications, sleep, steps } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { supabase } from "@/integrations/supabase/client";
+import { getDoctor } from "@/lib/doctors";
 
 export const Route = createFileRoute("/patient")({
   head: () => ({
@@ -39,6 +43,19 @@ function PatientDashboard() {
     setTaken((p) => ({ ...p, [id]: v }));
     if (v) toast.success(`${name} marked as taken`);
   };
+  const nextQ = useQuery({
+    queryKey: ["my-appointments", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("appointments").select("doctor_id, slot_start").gte("slot_start", new Date().toISOString()).order("slot_start").limit(1);
+      if (error) throw error;
+      return data[0] ?? null;
+    },
+  });
+  const next = nextQ.data ? { doc: getDoctor(nextQ.data.doctor_id), at: new Date(nextQ.data.slot_start) } : null;
+  const appt = next?.doc
+    ? { doctor: next.doc.name, specialty: next.doc.specialty, initials: next.doc.initials, date: format(next.at, "EEE, d MMM"), time: format(next.at, "h:mm a"), location: "CareMind Clinic" }
+    : { ...appointment, initials: "SA" };
   const doneCount = medications.filter((m) => taken[m.id]).length;
 
   return (
@@ -49,23 +66,23 @@ function PatientDashboard() {
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
         <QuickAction to="/symptom-checker" icon={MessageCircleHeart} label="Check symptoms" primary />
-        <QuickAction onClick={() => toast("Booking opens in the next prototype step")} icon={CalendarPlus} label="Book appointment" />
+        <QuickAction to="/book" icon={CalendarPlus} label="Book appointment" primary={false} />
         <QuickAction onClick={() => toast("Privacy & Trust page coming next")} icon={ShieldCheck} label="Privacy & data" />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        {loading ? <Skeleton className="h-56 rounded-3xl" /> : (
+        {loading || nextQ.isLoading ? <Skeleton className="h-56 rounded-3xl" /> : (
           <section className={card} aria-labelledby="appt">
             <h2 id="appt" className="flex items-center gap-2 text-lg font-bold"><CalendarDays className="size-5 text-primary" /> Upcoming appointment</h2>
             <div className="mt-4 flex items-center gap-4">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-lg font-bold text-accent-foreground">SA</span>
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-lg font-bold text-accent-foreground">{appt.initials}</span>
               <div className="min-w-0">
-                <p className="text-lg font-semibold">{appointment.doctor}</p>
-                <p className="text-muted-foreground">{appointment.specialty}</p>
+                <p className="text-lg font-semibold">{appt.doctor}</p>
+                <p className="text-muted-foreground">{appt.specialty}</p>
               </div>
             </div>
-            <p className="mt-4 text-xl font-bold">{appointment.date} · {appointment.time}</p>
-            <p className="mt-1 flex items-center gap-1 text-muted-foreground"><MapPin className="size-4" /> {appointment.location}</p>
+            <p className="mt-4 text-xl font-bold">{appt.date} · {appt.time}</p>
+            <p className="mt-1 flex items-center gap-1 text-muted-foreground"><MapPin className="size-4" /> {appt.location}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Button onClick={() => toast.success("Joining video call (simulated)")}><Video /> Join video call</Button>
               <Button variant="outline" onClick={() => toast("Reschedule request sent (simulated)")}>Reschedule</Button>
@@ -116,7 +133,7 @@ function PatientDashboard() {
   );
 }
 
-function QuickAction({ to, onClick, icon: Icon, label, primary }: { to?: "/symptom-checker"; onClick?: () => void; icon: typeof Pill; label: string; primary?: boolean }) {
+function QuickAction({ to, onClick, icon: Icon, label, primary }: { to?: "/symptom-checker" | "/book"; onClick?: () => void; icon: typeof Pill; label: string; primary?: boolean }) {
   const cls = cn("flex h-auto items-center justify-start gap-3 rounded-2xl p-5 text-lg font-semibold", !primary && "bg-card");
   const inner = <><Icon className="size-6" /> {label}</>;
   return to ? (

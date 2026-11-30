@@ -175,7 +175,7 @@ function ResultCard({ r }: { r: Result }) {
         {r.nextStep === "Seek emergency care now" ? (
           <Button variant="destructive" size="lg" onClick={() => toast("Calling emergency services (simulated)")}><Phone /> Call emergency services</Button>
         ) : r.nextStep === "Book a doctor" ? (
-          <Button size="lg" onClick={() => toast.success("Booking opens in the next prototype step")}><CalendarPlus /> Book a doctor</Button>
+          <Button asChild size="lg"><Link to="/book"><CalendarPlus /> Book a doctor</Link></Button>
         ) : (
           <Button asChild size="lg"><Link to="/patient"><Home /> Back to dashboard</Link></Button>
         )}

@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          created_at: string
+          doctor_id: string
+          id: string
+          reason: string | null
+          slot_start: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          doctor_id: string
+          id?: string
+          reason?: string | null
+          slot_start: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          doctor_id?: string
+          id?: string
+          reason?: string | null
+          slot_start?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -40,7 +67,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      taken_slots: {
+        Args: { _doctor_id: string; _from: string; _to: string }
+        Returns: string[]
+      }
     }
     Enums: {
       [_ in never]: never
