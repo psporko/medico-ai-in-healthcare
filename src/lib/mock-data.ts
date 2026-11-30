@@ -4,7 +4,7 @@ export const patients = {
 };
 
 export const appointment = {
-  doctor: "Dr. Sarah Chen",
+  doctor: "Dr. Satheeswaran A",
   specialty: "General Practitioner",
   date: "Thu, 3 Dec",
   time: "10:30 AM",

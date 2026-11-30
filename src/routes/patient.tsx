@@ -55,7 +55,7 @@ function PatientDashboard() {
           <section className={card} aria-labelledby="appt">
             <h2 id="appt" className="flex items-center gap-2 text-lg font-bold"><CalendarDays className="size-5 text-primary" /> Upcoming appointment</h2>
             <div className="mt-4 flex items-center gap-4">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-lg font-bold text-accent-foreground">SC</span>
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-lg font-bold text-accent-foreground">SA</span>
               <div className="min-w-0">
                 <p className="text-lg font-semibold">{appointment.doctor}</p>
                 <p className="text-muted-foreground">{appointment.specialty}</p>
