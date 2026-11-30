@@ -12,6 +12,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
+import { DemoModeProvider } from "@/lib/demo-mode";
+import { SiteHeader, Disclaimer } from "@/components/caremind/SiteHeader";
+import { FeedbackWidget } from "@/components/caremind/FeedbackWidget";
+import { useLocation } from "@tanstack/react-router";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +86,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "CareMind AI — Healthcare guidance, faster and simpler" },
+      { name: "description", content: "A prototype AI healthcare assistant for symptom guidance, appointments and medication reminders." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "CareMind AI — Healthcare guidance, faster and simpler" },
+      { property: "og:description", content: "A prototype AI healthcare assistant for symptom guidance, appointments and medication reminders." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,6 +100,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -120,11 +127,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <DemoModeProvider>
+        <Disclaimer />
+        <SiteHeader />
+        <main key={pathname} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+          <Outlet />
+        </main>
+        <FeedbackWidget />
+        <Toaster position="top-center" richColors />
+      </DemoModeProvider>
     </QueryClientProvider>
   );
 }

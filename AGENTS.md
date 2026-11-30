@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Front-end-only prototype: all data is mock data in src/lib/mock-data.ts and local React state; no backend. Why: design-thinking demo.
+- Symptom urgency rules live in src/lib/symptom-engine.ts with tests in src/test/symptom-engine.test.ts. Why: keep simulated logic testable and out of UI.
+- Demo mode is a React context (src/lib/demo-mode.tsx) mounted in __root.tsx. Why: one toggle in the navbar drives sample data on every page.
