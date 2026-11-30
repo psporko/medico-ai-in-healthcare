@@ -137,7 +137,7 @@ function QuickAction({ to, onClick, icon: Icon, label, primary }: { to?: "/sympt
   const cls = cn("flex h-auto items-center justify-start gap-3 rounded-2xl p-5 text-lg font-semibold", !primary && "bg-card");
   const inner = <><Icon className="size-6" /> {label}</>;
   return to ? (
-    <Button asChild size="lg" className={cls}><Link to={to}>{inner}</Link></Button>
+    <Button asChild size="lg" variant={primary ? "default" : "outline"} className={cls}><Link to={to}>{inner}</Link></Button>
   ) : (
     <Button size="lg" variant="outline" className={cls} onClick={onClick}>{inner}</Button>
   );
