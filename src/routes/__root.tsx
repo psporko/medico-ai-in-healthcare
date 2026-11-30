@@ -16,6 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 import { SiteHeader, Disclaimer } from "@/components/caremind/SiteHeader";
 import { FeedbackWidget } from "@/components/caremind/FeedbackWidget";
+import { AdminContact } from "@/components/caremind/AdminContact";
 import { useLocation } from "@tanstack/react-router";
 
 function NotFoundComponent() {
@@ -138,6 +139,7 @@ function RootComponent() {
         <main key={pathname} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
           <Outlet />
         </main>
+        <AdminContact />
         <FeedbackWidget />
         <Toaster position="top-center" richColors />
       </AuthProvider>
