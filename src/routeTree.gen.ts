@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as DoctorRouteImport } from './routes/doctor'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ManageBookingsRouteImport } from './routes/manage-bookings'
 import { Route as PatientRouteImport } from './routes/patient'
 import { Route as SymptomCheckerRouteImport } from './routes/symptom-checker'
 
@@ -36,6 +37,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ManageBookingsRoute = ManageBookingsRouteImport.update({
+  id: '/manage-bookings',
+  path: '/manage-bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PatientRoute = PatientRouteImport.update({
   id: '/patient',
   path: '/patient',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/doctor': typeof DoctorRoute
   '/login': typeof LoginRoute
+  '/manage-bookings': typeof ManageBookingsRoute
   '/patient': typeof PatientRoute
   '/symptom-checker': typeof SymptomCheckerRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/doctor': typeof DoctorRoute
   '/login': typeof LoginRoute
+  '/manage-bookings': typeof ManageBookingsRoute
   '/patient': typeof PatientRoute
   '/symptom-checker': typeof SymptomCheckerRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/doctor': typeof DoctorRoute
   '/login': typeof LoginRoute
+  '/manage-bookings': typeof ManageBookingsRoute
   '/patient': typeof PatientRoute
   '/symptom-checker': typeof SymptomCheckerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/book' | '/doctor' | '/login' | '/patient' | '/symptom-checker'
+    | '/'
+    | '/book'
+    | '/doctor'
+    | '/login'
+    | '/manage-bookings'
+    | '/patient'
+    | '/symptom-checker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/book' | '/doctor' | '/login' | '/patient' | '/symptom-checker'
+  to:
+    | '/'
+    | '/book'
+    | '/doctor'
+    | '/login'
+    | '/manage-bookings'
+    | '/patient'
+    | '/symptom-checker'
   id:
     | '__root__'
     | '/'
     | '/book'
     | '/doctor'
     | '/login'
+    | '/manage-bookings'
     | '/patient'
     | '/symptom-checker'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   DoctorRoute: typeof DoctorRoute
   LoginRoute: typeof LoginRoute
+  ManageBookingsRoute: typeof ManageBookingsRoute
   PatientRoute: typeof PatientRoute
   SymptomCheckerRoute: typeof SymptomCheckerRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manage-bookings': {
+      id: '/manage-bookings'
+      path: '/manage-bookings'
+      fullPath: '/manage-bookings'
+      preLoaderRoute: typeof ManageBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/patient': {
       id: '/patient'
       path: '/patient'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   DoctorRoute: DoctorRoute,
   LoginRoute: LoginRoute,
+  ManageBookingsRoute: ManageBookingsRoute,
   PatientRoute: PatientRoute,
   SymptomCheckerRoute: SymptomCheckerRoute,
 }

@@ -34,3 +34,4 @@ use the editor.
 - Symptom urgency rules live in src/lib/symptom-engine.ts with tests in src/test/symptom-engine.test.ts. Why: keep simulated logic testable and out of UI.
 - Accounts are real (Lovable Cloud auth), username-only: src/lib/auth.tsx maps username to an internal address, auto-confirm on, names in public.profiles. Why: user chose real accounts without email. Rest of the app stays mock data.
 - Bookings are real rows in public.appointments (unique doctor+slot); taken slots come from the taken_slots() RPC so patients never see others' bookings. Doctor profiles and working-hours rules stay in src/lib/doctors.ts (tested in src/test/doctors.test.ts). Why: availability must be shared across patients.
+- Admins come from public.user_roles + has_role(); admins (username porkops) can view/remove all appointments at /manage-bookings. Why: only porkops may remove bookings.

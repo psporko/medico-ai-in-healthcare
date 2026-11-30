@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/lib/auth";
 import { LogOut } from "lucide-react";
+import { useIsAdmin } from "@/lib/admin";
 
 const links = [
   { to: "/", label: "Home" },
@@ -18,6 +19,12 @@ function AccountButton() {
   const { user, signOut } = useAuth();
   if (!user) return <Button asChild><Link to="/login">Sign in</Link></Button>;
   return <Button variant="outline" onClick={() => { void signOut().then(() => toast("Signed out")); }}><LogOut /> <span className="hidden sm:inline">Sign out {user.name}</span></Button>;
+}
+
+function AdminLink() {
+  const admin = useIsAdmin();
+  if (!admin.data) return null;
+  return <Button asChild variant="outline"><Link to="/manage-bookings">Manage bookings</Link></Button>;
 }
 
 export function SiteHeader() {
@@ -34,6 +41,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <AdminLink />
           <AccountButton />
           <Sheet>
             <SheetTrigger asChild>

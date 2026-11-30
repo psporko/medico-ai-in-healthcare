@@ -46,7 +46,7 @@ function PatientDashboard() {
     queryKey: ["my-appointments", user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase.from("appointments").select("doctor_id, slot_start").gte("slot_start", new Date().toISOString()).order("slot_start").limit(1);
+      const { data, error } = await supabase.from("appointments").select("doctor_id, slot_start").eq("user_id", user!.id).gte("slot_start", new Date().toISOString()).order("slot_start").limit(1);
       if (error) throw error;
       return data[0] ?? null;
     },

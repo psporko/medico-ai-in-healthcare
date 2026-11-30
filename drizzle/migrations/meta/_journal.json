@@ -15,6 +15,13 @@
       "when": 1796031020756,
       "tag": "0001_create_appointments",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796033673636,
+      "tag": "0002_admin_role_remove_bookings",
+      "breakpoints": true
     }
   ]
 }
